@@ -31,16 +31,16 @@ This plugin have a basic configuration that is not that hard but here everything
       "chance": 25,
       "color": "Blue",
       "rewards": {
-        "Rare Prezent": "say RARE prezent! userid",
-        "Give points": "css_givepoints userid 250"
+        "Rare Present": "say RARE present! {USERID}",
+        "Give points": "css_givepoints {USERID} 250"
       }
     },
     "legendary": {
       "chance": 5,
       "color": "Gold",
       "rewards": {
-        "Legendary nie wiem": "say LEGENDARY!!! userid",
-        "Banicja lololol": "css_ban userid 1h"
+        "zajebisty": "say ale jestem zajebisty lololololo",
+        "Banicja lololol": "css_ban {USERID} 1h"
       }
     }
   },
