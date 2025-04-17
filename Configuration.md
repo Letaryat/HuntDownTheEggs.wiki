@@ -19,11 +19,11 @@ This plugin have a basic configuration that is not that hard but here everything
   "RemoveOnFind": true,
   "ReceivePrize": true,
   "PresentTypes": {
-    "common": //Name of a rarity {
-      "chance": 70, // Percentage of chance to get it
-      "color": "Green", // Color on chat
-      "rewards": { // Rewards
-        "Punkty sklepu" //Name of a reward : "css_addpoints {USERID} 1337", // Command that is being executed by the server
+    "common":{
+      "chance": 70,
+      "color": "Green",
+      "rewards": {
+        "Punkty sklepu": "css_addpoints {USERID} 1337",
         "Vip": "css_addvip {STEAMID64}"
       }
     },
