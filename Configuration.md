@@ -91,4 +91,4 @@ In en.json at the end of the translation file I will add:
 ```
 "recievedDesc.**Punkty_sklepu**": "Example of custom description that player will see"
 ```
-We are adding a new row with beginning **"recievedDesc."**, then adding the name of the reward. If reward have a space between words we need to ad **_** between those words. 
+We are adding a new row with beginning **"recievedDesc."**, then adding the name of the reward. If reward have a space between words we need to add **_** between those words. 
