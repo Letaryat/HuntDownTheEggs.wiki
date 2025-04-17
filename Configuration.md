@@ -3,7 +3,7 @@ First you need to install this plugin, restart the server for config to generate
 
 This plugin have a basic configuration that is not that hard but here everything will be explained.
 
-# This is the example of how config file should look like:
+# Config example
 ```
 {
   "EggRootFlag": "@egg/root",
@@ -48,7 +48,7 @@ This plugin have a basic configuration that is not that hard but here everything
 }
 ```
 
-## Explanations
+## Config explanations
 ### EggRootFlag (string)
 This is a flag that allows players with that flag for a different permissions such as:
 - css_eggplace (Allows a player to generate a egg where he is standing),
@@ -84,3 +84,11 @@ This is a place where you want to setup the rarity of each present and what comm
 ```
 Strings that can be replaced:
 **{USERID}, {STEAMID}, {STEAMID3}, {STEAMID64}, {NAME}, {SLOT}**
+
+## Translations
+It is worth bearing in mind that this plugin have "dynamic" translations for reward descriptions. To create one, you need to add in lang/file.json a new translation. As for example of this config we will create a description for a **Common** reward with name **Punkty sklepu**:
+In en.json at the end of the translation file I will add:
+```
+"recievedDesc.**Punkty_sklepu**": "Example of custom description that player will see"
+```
+We are adding a new row with beginning **"recievedDesc."**, then adding the name of the reward. If reward have a space between words we need to ad **_** between those words. 
