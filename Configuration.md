@@ -8,6 +8,7 @@ This plugin have a basic configuration that is not that hard but here everything
 {
   "EggRootFlag": "@egg/root",
   "EggModel": "models/chicken/chicken.vmdl",
+  "EggModelHeight": 0,
   "DBHost": "MySQLHost",
   "DBPort": 3306,
   "DBUsername": "MySQLUserName",
@@ -58,6 +59,8 @@ This is a flag that allows players with that flag for a different permissions su
 - css_placingMode (This command turn off ability to pick up presents by any players),
 ### EggModel (string)
 This is a model that can be custom using Multiaddonmanager or just use any model that game offers.
+### EggModelHeight (float)
+Sometimes some models by default might be in the ground so if someone would have a problem with that, this variable adds +VALUE to absorigin.Z of a model.
 ### DBHost & DBPort & DBUsername & DBName & DBPassword
 Setup your MySQL database credentials for plugin to store all information about the players and their eggs.
 ### DeathMode (bool)
