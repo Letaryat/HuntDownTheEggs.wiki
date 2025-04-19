@@ -10,6 +10,7 @@ This plugin have a basic configuration that is not that hard but here everything
   "EggModel": "models/chicken/chicken.vmdl",
   "EggAnimation": "challenge_coin_idle",
   "EggModelHeight": 0,
+  "EggModelScale": 1,
   "DBHost": "MySQLHost",
   "DBPort": 3306,
   "DBUsername": "MySQLUserName",
@@ -20,6 +21,7 @@ This plugin have a basic configuration that is not that hard but here everything
   "SpawnDeathEggOnVictim": true,
   "ChanceToSpawn": 100,
   "RemoveOnFind": true,
+  "SpawnPlacedEggsOnce": true,
   "ReceivePrize": true,
   "PresentTypes": {
     "common":{
@@ -69,6 +71,8 @@ This is a model that can be custom using Multiaddonmanager or just use any model
 Animation for a model. Can be empty.
 ### EggModelHeight (float)
 Sometimes some models by default might be in the ground so if someone would have a problem with that, this variable adds +VALUE to absorigin.Z of a model.
+### EggModelScale (float)
+Change size of a model.
 ### DBHost & DBPort & DBUsername & DBName & DBPassword
 Setup your MySQL database credentials for plugin to store all information about the players and their eggs.
 ### DeathMode (bool)
@@ -81,6 +85,8 @@ If eggs that are spawned after death should be spawned where Victim died (true) 
 If eggs are spawning after death, set up a chance for them to spawn. As in this example there is 100% chance for egg to spawn after kill.
 ### RemoveOnFind (bool)
 If eggs that are placed by admin should be removed after being picked up by a player. Can be true or false.
+### SpawnPlacedEggsOnce (bool)
+It needs "RemoveOnFind" turned on to work properly. After player picks up the egg, it won't respawn untill map change. 
 ### ReceivePrize (bool)
 If players should receive prize after picking up the egg. Can be true or false.
 ### PresentTypes
