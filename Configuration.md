@@ -8,6 +8,7 @@ This plugin have a basic configuration that is not that hard but here everything
 {
   "EggRootFlag": "@egg/root",
   "EggModel": "models/chicken/chicken.vmdl",
+  "EggAnimation": "challenge_coin_idle",
   "EggModelHeight": 0,
   "DBHost": "MySQLHost",
   "DBPort": 3306,
@@ -15,6 +16,7 @@ This plugin have a basic configuration that is not that hard but here everything
   "DBName": "DatabaseName",
   "DBPassword": "DatabasePassword",
   "DeathMode": true,
+  "SearchMode": true,
   "SpawnDeathEggOnVictim": true,
   "ChanceToSpawn": 100,
   "RemoveOnFind": true,
@@ -45,6 +47,10 @@ This plugin have a basic configuration that is not that hard but here everything
       }
     }
   },
+  "Glowing": true,
+  "GlowingColor": "Green",
+  "GlowingRange": 1500,
+  "Debug": true,
   "ConfigVersion": 1
 }
 ```
@@ -59,12 +65,16 @@ This is a flag that allows players with that flag for a different permissions su
 - css_placingMode (This command turn off ability to pick up presents by any players),
 ### EggModel (string)
 This is a model that can be custom using Multiaddonmanager or just use any model that game offers.
+### EggAnimation (string)
+Animation for a model. Can be empty.
 ### EggModelHeight (float)
 Sometimes some models by default might be in the ground so if someone would have a problem with that, this variable adds +VALUE to absorigin.Z of a model.
 ### DBHost & DBPort & DBUsername & DBName & DBPassword
 Setup your MySQL database credentials for plugin to store all information about the players and their eggs.
 ### DeathMode (bool)
 If eggs should be spawned when player kills another player. Can be true or false.
+### SearchMode (bool)
+Turn off searching for eggs mode. Can be true or false.
 ### SpawnDeathEggOnVictim (bool)
 If eggs that are spawned after death should be spawned where Victim died (true) or where Attacker is standing (false).
 ### ChanceToSpawn (float)
@@ -87,6 +97,15 @@ This is a place where you want to setup the rarity of each present and what comm
 ```
 Strings that can be replaced:
 **{USERID}, {STEAMID}, {STEAMID3}, {STEAMID64}, {NAME}, {SLOT}**
+
+### Glowing (bool)
+If eggs should glow. Can be true or false.
+### GlowingColor (string)
+Which color glow should be. If empty or color does not exist it will be green.
+### GlowingRange (int)
+Range of glow that will be seen by players
+### Debug (bool)
+Debug mode. Can be true or false.
 
 ## Translations
 It is worth bearing in mind that this plugin have "dynamic" translations for reward descriptions. To create one, you need to add in lang/file.json a new translation. As for example of this config we will create a description for a **Common** reward with name **Punkty sklepu**:
