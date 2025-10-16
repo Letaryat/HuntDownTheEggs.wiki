@@ -6,58 +6,90 @@ This plugin have a basic configuration that is not that hard but here everything
 # Config example
 ```
 {
-  "EggRootFlag": "@egg/root",
-  "EggModel": "models/chicken/chicken.vmdl",
-  "EggAnimation": "challenge_coin_idle",
-  "EggModelHeight": 0,
-  "EggModelScale": 1,
-  "DBHost": "MySQLHost",
-  "DBPort": 3306,
-  "DBUsername": "MySQLUserName",
-  "DBName": "DatabaseName",
-  "DBPassword": "DatabasePassword",
-  "DeathMode": true,
-  "SearchMode": true,
-  "SpawnDeathEggOnVictim": true,
-  "ChanceToSpawn": 100,
-  "RemoveOnFind": true,
-  "SpawnPlacedEggsOnce": true,
-  "ReceivePrize": true,
-  "PresentTypes": {
-    "common":{
-      "chance": 70,
-      "color": "Green",
-      "rewards": {
-        "Punkty sklepu": "css_addpoints {USERID} 1337",
-        "Vip": "css_addvip {STEAMID64}"
-      }
-    },
-    "rare": {
-      "chance": 25,
-      "color": "Blue",
-      "rewards": {
-        "Rare Present": "say RARE present! {USERID}",
-        "Give points": "css_givepoints {USERID} 250"
-      }
-    },
-    "legendary": {
-      "chance": 5,
-      "color": "Gold",
-      "rewards": {
-        "zajebisty": "say ale jestem zajebisty lololololo",
-        "Banicja lololol": "css_ban {USERID} 1h"
-      }
-    }
+  "DBSetup": {
+    "DBHost": "localhost",
+    "DBPort": 3306,
+    "DBUsername": "root",
+    "DBName": "db_",
+    "DBPassword": "123"
   },
-  "Glowing": true,
-  "GlowingColor": "Green",
-  "GlowingRange": 1500,
+  "EggSetup": {
+    "EggRootFlag": "@egg/root",
+    "EggModel": "models/chicken/chicken.vmdl",
+    "TriggerModel": "models/chicken/chicken.vmdl",
+    "EggAnimation": "challenge_coin_idle",
+    "EggCollectAnimation": "challenge_coin_collect",
+    "EggModelHeight": 0,
+    "EggModelScale": 1,
+    "Glowing": true,
+    "GlowingColor": "Red",
+    "GlowingRange": 1500,
+    "HidePickedEggsForPlayer": false,
+    "ShowKillEggOnlyForKiller": false
+  },
+  "ModesSetup": {
+    "SpawnEggsOnWarmup": false,
+    "DeathMode": true,
+    "SearchMode": true,
+    "ShootEggMode": true,
+    "ShootEggHealth": 100,
+    "SpawnDeathEggOnVictim": true,
+    "ChanceToSpawn": 100,
+    "RemoveOnFind": false,
+    "SpawnPlacedEggsOnce": false,
+    "SpawnRandomEggs": false,
+    "SpawnRandomEggsOnWarmup": false,
+    "MinPlayersToSpawnRandomEggs": 1,
+    "NumberOfRandomEggs": 20,
+    "SpawnRandomEggsByPercentageOfPlayers": true
+  },
+  "PrizeSetup": {
+    "ReceivePrize": true,
+    "PresentTypes": {}
+  },
+  "CommandsSetup": {
+    "EnableCommands": true,
+    "PlaceEggCommands": [
+      "css_eggplace"
+    ],
+    "TeleportToEggCommands": [
+      "css_tpegg"
+    ],
+    "RemoveEggCommands": [
+      "css_removeegg"
+    ],
+    "ReloadEggsCommands": [
+      "css_reloadeggs"
+    ],
+    "PlacingModeCommands": [
+      "css_placingMode"
+    ],
+    "ShowMyEggsCommands": [
+      "css_myeggs"
+    ],
+    "ShowTopEggsCommands": [
+      "css_topeggs"
+    ],
+    "ShowTopKillEggsCommands": [
+      "css_topkilleggs"
+    ],
+    "ShowTopRandomEggsCommands": [
+      "css_toprandomeggs"
+    ]
+  },
   "Debug": true,
+  "DebugNavMesh": false,
   "ConfigVersion": 1
 }
 ```
 
 ## Config explanations
+
+## DBSetup
+### DBHost & DBPort & DBUsername & DBName & DBPassword
+Setup your MySQL database credentials for plugin to store all information about the players and their eggs.
+
+## EggSetup
 ### EggRootFlag (string)
 This is a flag that allows players with that flag for a different permissions such as:
 - css_eggplace (Allows a player to generate a egg where he is standing),
@@ -67,18 +99,38 @@ This is a flag that allows players with that flag for a different permissions su
 - css_placingMode (This command turn off ability to pick up presents by any players),
 ### EggModel (string)
 This is a model that can be custom using Multiaddonmanager or just use any model that game offers.
+### TriggerModel (string)
+This is a model that can be custom using Multiaddonmanager or just use any model that game offers. Can be empty.
 ### EggAnimation (string)
 Animation for a model. Can be empty.
+### EggCollectAnimation (string)
+Animation for a model when egg is picked up. Can be empty.
 ### EggModelHeight (float)
 Sometimes some models by default might be in the ground so if someone would have a problem with that, this variable adds +VALUE to absorigin.Z of a model.
 ### EggModelScale (float)
 Change size of a model.
-### DBHost & DBPort & DBUsername & DBName & DBPassword
-Setup your MySQL database credentials for plugin to store all information about the players and their eggs.
+### Glowing (bool)
+If eggs should glow. Can be true or false.
+### GlowingColor (string)
+Which color glow should be. If empty or color does not exist it will be green.
+### GlowingRange (int)
+Range of glow that will be seen by players
+### HidePickedEggsForPlayer (bool)
+If eggs that were placed are going to be hidden for player that already picked up that egg.
+### ShowKillEggOnlyForKiller (bool)
+If egg that spawned by killing the player should be only visible for a killer.
+
+## ModesSetup
+### SpawnEggsOnWarmup (bool)
+If placed eggs by admin should be spawned on warmup.
 ### DeathMode (bool)
 If eggs should be spawned when player kills another player. Can be true or false.
 ### SearchMode (bool)
-Turn off searching for eggs mode. Can be true or false.
+Turn on/off searching for eggs mode. Can be true or false.
+### ShootEggMode (bool)
+If eggs should be spawned and only picked up by shooting them. If it is turned on it turns off Search mode.
+### ShootEggHealth (int)
+How many health should eggs have.
 ### SpawnDeathEggOnVictim (bool)
 If eggs that are spawned after death should be spawned where Victim died (true) or where Attacker is standing (false).
 ### ChanceToSpawn (float)
@@ -87,6 +139,18 @@ If eggs are spawning after death, set up a chance for them to spawn. As in this 
 If eggs that are placed by admin should be removed after being picked up by a player. Can be true or false.
 ### SpawnPlacedEggsOnce (bool)
 It needs "RemoveOnFind" turned on to work properly. After player picks up the egg, it won't respawn untill map change. 
+### SpawnRandomEggs (bool)
+If eggs should be randomly spawned on map.
+### SpawnRandomEggsOnWarmup (bool)
+If eggs that are randomly spawned on map should be also spawned on warmup.
+### MinPlayersToSpawnRandomEggs (int)
+Minimum players to spawn random eggs.
+### NumberOfRandomEggs (int)
+How many random eggs should be spawned on map.
+### SpawnRandomEggsByPercentageOfPlayers (bool)
+If random eggs should be spawned by percentage of players online. It ignores bots and SourceTV.
+
+## PrizeSetup
 ### ReceivePrize (bool)
 If players should receive prize after picking up the egg. Can be true or false.
 ### PresentTypes
@@ -104,14 +168,16 @@ This is a place where you want to setup the rarity of each present and what comm
 Strings that can be replaced:
 **{USERID}, {STEAMID}, {STEAMID3}, {STEAMID64}, {NAME}, {SLOT}**
 
-### Glowing (bool)
-If eggs should glow. Can be true or false.
-### GlowingColor (string)
-Which color glow should be. If empty or color does not exist it will be green.
-### GlowingRange (int)
-Range of glow that will be seen by players
-### Debug (bool)
+## CommandsSetup
+### EnableCommands (bool)
+If commands should be enabled.
+### PlaceEggCommands
+Commands.
+
+## Debug (bool)
 Debug mode. Can be true or false.
+## DebugNavMesh (bool)
+Debug mode for NavMesh. Can be true or false.
 
 ## Translations
 It is worth bearing in mind that this plugin have "dynamic" translations for reward descriptions. To create one, you need to add in lang/file.json a new translation. As for example of this config we will create a description for a **Common** reward with name **Punkty sklepu**:
