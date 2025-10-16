@@ -45,7 +45,24 @@ This plugin have a basic configuration that is not that hard but here everything
   },
   "PrizeSetup": {
     "ReceivePrize": true,
-    "PresentTypes": {}
+    "PresentTypes": {
+      "common": {
+        "chance": 70,
+        "color": "Green",
+        "rewards": {
+          "Punkty sklepu": "say Common Prize 1",
+          "Vip": "css_addvip {USERID} 69"
+        }
+      },
+      "rare": {
+        "chance": 30,
+        "color": "Red",
+        "rewards": {
+          "Rare Prize": "say Rare Prize 1",
+          "Rare Vip": "css_addvip {USERID} 420"
+        }
+      }
+    }
   },
   "CommandsSetup": {
     "EnableCommands": true,
