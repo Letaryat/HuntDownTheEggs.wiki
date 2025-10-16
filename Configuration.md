@@ -183,6 +183,6 @@ Debug mode for NavMesh. Can be true or false.
 It is worth bearing in mind that this plugin have "dynamic" translations for reward descriptions. To create one, you need to add in lang/file.json a new translation. As for example of this config we will create a description for a **Common** reward with name **Punkty sklepu**:
 In en.json at the end of the translation file I will add:
 ```
-"recievedDesc.**Punkty_sklepu**": "Example of custom description that player will see"
+"recievedDesc.Punkty_sklepu": "Example of custom description that player will see"
 ```
 We are adding a new row with beginning **"recievedDesc."**, then adding the name of the reward. If reward have a space between words we need to add **_** between those words. 
