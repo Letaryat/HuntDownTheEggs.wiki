@@ -25,7 +25,7 @@ This plugin have a basic configuration that is not that hard but here everything
     "GlowingColor": "Red",
     "GlowingRange": 1500,
     "HidePickedEggsForPlayer": false,
-    "ShowKillEggOnlyForKiller": false
+    "KillEggOnlyForKiller": false
   },
   "ModesSetup": {
     "SpawnEggsOnWarmup": false,
@@ -134,8 +134,8 @@ Which color glow should be. If empty or color does not exist it will be green.
 Range of glow that will be seen by players
 ### HidePickedEggsForPlayer (bool)
 If eggs that were placed are going to be hidden for player that already picked up that egg.
-### ShowKillEggOnlyForKiller (bool)
-If egg that spawned by killing the player should be only visible for a killer.
+### KillEggOnlyForKiller (bool)
+If egg that spawned by killing the player should be possible be possible to pick up only by the killer.
 
 ## ModesSetup
 ### SpawnEggsOnWarmup (bool)
